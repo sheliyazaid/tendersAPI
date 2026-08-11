@@ -381,3 +381,83 @@ document.addEventListener("DOMContentLoaded", () => {
   initBillingToggle();
   refreshIcons();
 });
+
+
+    // Small number-animator and scroll-to-top behavior
+    document.addEventListener('DOMContentLoaded', function(){
+        const btn = document.getElementById('scrollTopBtn');
+        const showOn = 300;
+        function toggleBtn(){
+            if(window.scrollY > showOn) btn.classList.add('visible'); else btn.classList.remove('visible');
+        }
+        window.addEventListener('scroll', toggleBtn);
+        toggleBtn();
+        btn.addEventListener('click', function(){
+            window.scrollTo({top:0, behavior:'smooth'});
+        });
+
+        // Animate a numeric element's visible value from 0 to its target.
+        function animateNumber(el, opts){
+            opts = opts || {};
+            const raw = (el.getAttribute('data-target') || el.textContent || '').trim();
+            if(!raw) return;
+            // detect percent or K/M suffix
+            const percent = raw.indexOf('%') !== -1;
+            const m = raw.match(/^([\d,.]+)\s*([KMkM%]*)$/);
+            let base = 0, suffix = '';
+            if(m){ base = m[1].replace(/,/g,''); suffix = m[2] || ''; }
+            else { base = raw.replace(/[^0-9.]/g,''); }
+            const isFloat = base.indexOf('.') !== -1;
+            const target = parseFloat(base) || 0;
+            const duration = opts.duration || 1500;
+            const start = performance.now();
+            function step(now){
+                const t = Math.min(1, (now - start)/duration);
+                // ease-out cubic
+                const eased = 1 - Math.pow(1 - t, 3);
+                const val = eased * target;
+                if(percent || suffix.indexOf('%') !== -1){
+                    el.textContent = val.toFixed(1) + '%';
+                } else if(/k/i.test(suffix)){
+                    el.textContent = Math.round(val) + 'K';
+                } else if(/m/i.test(suffix)){
+                    el.textContent = Math.round(val) + 'M';
+                } else {
+                    if(isFloat) el.textContent = val.toFixed(1);
+                    else el.textContent = Math.round(val).toLocaleString();
+                }
+                if(t < 1) requestAnimationFrame(step);
+                else {
+                    // set exact final value
+                    if(percent || suffix.indexOf('%') !== -1) el.textContent = target.toFixed(1) + '%';
+                    else if(/k/i.test(suffix)) el.textContent = Math.round(target) + 'K';
+                    else if(/m/i.test(suffix)) el.textContent = Math.round(target) + 'M';
+                    else el.textContent = isFloat ? target.toFixed(1) : Math.round(target).toLocaleString();
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        // Find and animate hero values and stats
+        const toAnimate = [];
+        document.querySelectorAll('.hero-visual .dash-value, .dash-value, [data-animate-number], .stat-number').forEach(el => {
+            // If element contains non-numeric text like '128K' that's fine - animator parses it
+            toAnimate.push(el);
+        });
+        toAnimate.forEach(el => animateNumber(el, {duration: 1500}));
+
+        // Observe stats grid for dynamically added nodes
+        const statsGrid = document.getElementById('statGrid');
+        if(statsGrid){
+            const mo = new MutationObserver(muts => {
+                muts.forEach(m => {
+                    m.addedNodes.forEach(n => {
+                        if(n.nodeType === 1){
+                            n.querySelectorAll && n.querySelectorAll('.stat-number, [data-animate-number], .dash-value').forEach(a => animateNumber(a, {duration: 1200}));
+                        }
+                    });
+                });
+            });
+            mo.observe(statsGrid, {childList: true, subtree: true});
+        }
+    });

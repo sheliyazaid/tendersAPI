@@ -1772,3 +1772,22 @@ button {
         display: none;
     }
 }
+
+
+    /* Scroll to top button */
+    .scroll-top-btn{
+        position:fixed;
+        right:20px;
+        bottom:20px;
+        width:44px;height:44px;
+        border-radius:999px;
+        border:none;
+        background:#0b74ff;
+        color:#fff;
+        font-size:20px;
+        display:flex;align-items:center;justify-content:center;
+        box-shadow:0 6px 18px rgba(11,116,255,0.18);
+        opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;
+        z-index:9999;
+    }
+    .scroll-top-btn.visible{opacity:1;pointer-events:auto;transform:translateY(0);}
