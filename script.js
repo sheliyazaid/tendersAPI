@@ -7,10 +7,10 @@ const LOGOS = [
 ];
 
 const STATS = [
-  { icon: "database", value: "100M+", label: "Tender Records", desc: "Indexed and searchable via API" },
-  { icon: "globe", value: "1,000+", label: "Data Sources", desc: "Government portals and agencies" },
-  { icon: "gauge", value: "99.95%", label: "API Uptime SLA", desc: "Guaranteed reliability" },
-  { icon: "activity", value: "24/7", label: "Live Data Updates", desc: "Continuous ingestion pipeline" },
+  { icon: "database", count: 100, suffix: "M+", label: "Tender Records", desc: "Indexed and searchable via API" },
+  { icon: "globe", count: 1000, suffix: "+", comma: true, label: "Data Sources", desc: "Government portals and agencies" },
+  { icon: "gauge", count: 99.95, suffix: "%", decimals: 2, label: "API Uptime SLA", desc: "Guaranteed reliability" },
+  { icon: "activity", count: 24, suffix: "/7", label: "Live Data Updates", desc: "Continuous ingestion pipeline" },
 ];
 
 const PAINS = [
@@ -128,6 +128,7 @@ const JSON_PREVIEW = `{
 
 /* ── Helpers ── */
 const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
 
 function highlightCode(line) {
   return line
@@ -150,6 +151,53 @@ function icon(name) {
 
 function refreshIcons() {
   if (window.lucide) lucide.createIcons();
+}
+
+function animateCounter(el, { duration = 1500 } = {}) {
+  if (!el || el.dataset.animated) return;
+  el.dataset.animated = "true";
+
+  const target = parseFloat(el.dataset.count);
+  if (Number.isNaN(target)) return;
+
+  const suffix = el.dataset.suffix || "";
+  const useComma = el.dataset.comma === "true";
+  const decimals = el.dataset.decimals !== undefined
+    ? Number(el.dataset.decimals)
+    : (String(target).includes(".") ? 1 : 0);
+
+  const format = (n) => {
+    if (decimals > 0) return n.toFixed(decimals);
+    if (useComma) return Math.round(n).toLocaleString();
+    return String(Math.round(n));
+  };
+
+  el.textContent = format(0) + suffix;
+  const start = performance.now();
+
+  const tick = (now) => {
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - (1 - p) ** 3;
+    el.textContent = format(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = format(target) + suffix;
+  };
+  requestAnimationFrame(tick);
+}
+
+function initCounters() {
+  const heroVals = $$(".hero-visual .dash-value[data-count]");
+  setTimeout(() => heroVals.forEach(el => animateCounter(el, { duration: 1400 })), 350);
+
+  const statsSection = $(".stats");
+  if (!statsSection) return;
+
+  const io = new IntersectionObserver((entries) => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    $$(".stat-card .num[data-count]").forEach(el => animateCounter(el, { duration: 1600 }));
+    io.disconnect();
+  }, { threshold: 0.25 });
+  io.observe(statsSection);
 }
 
 /* ── Hero code panel ── */
@@ -197,7 +245,7 @@ function renderStats() {
   $("#statGrid").innerHTML = STATS.map(s =>
     `<div class="stat-card">
       <div class="icon-wrap">${icon(s.icon)}</div>
-      <div class="num">${s.value}</div>
+      <div class="num" data-count="${s.count}" data-suffix="${s.suffix}"${s.comma ? ' data-comma="true"' : ""}${s.decimals !== undefined ? ` data-decimals="${s.decimals}"` : ""}>0</div>
       <div class="lbl">${s.label}</div>
       <small>${s.desc}</small>
     </div>`
@@ -305,7 +353,7 @@ function renderTestimonials() {
       <blockquote>"${t.quote}"</blockquote>
       <div class="t-author">
         <span class="avatar">${t.avatar}</span>
-        <div><strong>${t.name}</strong><span>${t.role}</span></div>
+        <div><strong>${t.name}</strong><span class="role">${t.role}</span></div>
       </div>
     </article>`
   ).join("");
@@ -348,9 +396,25 @@ function renderFAQ() {
 /* ── Interactions ── */
 function initHeaderScroll() {
   const header = $("#siteHeader");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 10);
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (!header) return;
+
+  const onScroll = () => header.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // dark sections (stats, cta, footer) ke upar header zyada visible rahe
+  const dark = $$(".stats, .cta, .site-footer");
+  if (!dark.length) return;
+
+  const darkVisible = new Map();
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(e => darkVisible.set(e.target, e.isIntersecting));
+      header.classList.toggle("over-dark", [...darkVisible.values()].some(Boolean));
+    },
+    { rootMargin: "-70px 0px -55% 0px", threshold: 0 }
+  );
+  dark.forEach(el => io.observe(el));
 }
 
 function initBillingToggle() {
@@ -362,6 +426,46 @@ function initBillingToggle() {
       renderPricing();
     });
   });
+}
+
+function initMobileNav() {
+  const toggle = $("#navToggle");
+  const menu = $("#mobileNav");
+  if (!toggle || !menu) return;
+
+  const open = () => {
+    menu.classList.add("is-open");
+    menu.setAttribute("aria-hidden", "false");
+    toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("nav-open");
+    document.body.style.overflow = "hidden";
+    refreshIcons();
+  };
+
+  const close = () => {
+    menu.classList.remove("is-open");
+    menu.setAttribute("aria-hidden", "true");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open");
+    document.body.style.overflow = "";
+  };
+
+  toggle.addEventListener("click", () => {
+    menu.classList.contains("is-open") ? close() : open();
+  });
+
+  menu.querySelectorAll("[data-close-nav]").forEach(el => el.addEventListener("click", close));
+  menu.querySelectorAll(".mobile-nav__links a, .mobile-nav__foot a").forEach(el => el.addEventListener("click", close));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+}
+
+function initScrollTop() {
+  const btn = $("#scrollTopBtn");
+  if (!btn) return;
+  const toggle = () => btn.classList.toggle("visible", scrollY > 300);
+  addEventListener("scroll", toggle, { passive: true });
+  toggle();
+  btn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 }
 
 /* ── Init ── */
@@ -379,85 +483,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderFAQ();
   initHeaderScroll();
   initBillingToggle();
+  initMobileNav();
+  initScrollTop();
+  initCounters();
   refreshIcons();
 });
-
-
-    // Small number-animator and scroll-to-top behavior
-    document.addEventListener('DOMContentLoaded', function(){
-        const btn = document.getElementById('scrollTopBtn');
-        const showOn = 300;
-        function toggleBtn(){
-            if(window.scrollY > showOn) btn.classList.add('visible'); else btn.classList.remove('visible');
-        }
-        window.addEventListener('scroll', toggleBtn);
-        toggleBtn();
-        btn.addEventListener('click', function(){
-            window.scrollTo({top:0, behavior:'smooth'});
-        });
-
-        // Animate a numeric element's visible value from 0 to its target.
-        function animateNumber(el, opts){
-            opts = opts || {};
-            const raw = (el.getAttribute('data-target') || el.textContent || '').trim();
-            if(!raw) return;
-            // detect percent or K/M suffix
-            const percent = raw.indexOf('%') !== -1;
-            const m = raw.match(/^([\d,.]+)\s*([KMkM%]*)$/);
-            let base = 0, suffix = '';
-            if(m){ base = m[1].replace(/,/g,''); suffix = m[2] || ''; }
-            else { base = raw.replace(/[^0-9.]/g,''); }
-            const isFloat = base.indexOf('.') !== -1;
-            const target = parseFloat(base) || 0;
-            const duration = opts.duration || 1500;
-            const start = performance.now();
-            function step(now){
-                const t = Math.min(1, (now - start)/duration);
-                // ease-out cubic
-                const eased = 1 - Math.pow(1 - t, 3);
-                const val = eased * target;
-                if(percent || suffix.indexOf('%') !== -1){
-                    el.textContent = val.toFixed(1) + '%';
-                } else if(/k/i.test(suffix)){
-                    el.textContent = Math.round(val) + 'K';
-                } else if(/m/i.test(suffix)){
-                    el.textContent = Math.round(val) + 'M';
-                } else {
-                    if(isFloat) el.textContent = val.toFixed(1);
-                    else el.textContent = Math.round(val).toLocaleString();
-                }
-                if(t < 1) requestAnimationFrame(step);
-                else {
-                    // set exact final value
-                    if(percent || suffix.indexOf('%') !== -1) el.textContent = target.toFixed(1) + '%';
-                    else if(/k/i.test(suffix)) el.textContent = Math.round(target) + 'K';
-                    else if(/m/i.test(suffix)) el.textContent = Math.round(target) + 'M';
-                    else el.textContent = isFloat ? target.toFixed(1) : Math.round(target).toLocaleString();
-                }
-            }
-            requestAnimationFrame(step);
-        }
-
-        // Find and animate hero values and stats
-        const toAnimate = [];
-        document.querySelectorAll('.hero-visual .dash-value, .dash-value, [data-animate-number], .stat-number').forEach(el => {
-            // If element contains non-numeric text like '128K' that's fine - animator parses it
-            toAnimate.push(el);
-        });
-        toAnimate.forEach(el => animateNumber(el, {duration: 1500}));
-
-        // Observe stats grid for dynamically added nodes
-        const statsGrid = document.getElementById('statGrid');
-        if(statsGrid){
-            const mo = new MutationObserver(muts => {
-                muts.forEach(m => {
-                    m.addedNodes.forEach(n => {
-                        if(n.nodeType === 1){
-                            n.querySelectorAll && n.querySelectorAll('.stat-number, [data-animate-number], .dash-value').forEach(a => animateNumber(a, {duration: 1200}));
-                        }
-                    });
-                });
-            });
-            mo.observe(statsGrid, {childList: true, subtree: true});
-        }
-    });

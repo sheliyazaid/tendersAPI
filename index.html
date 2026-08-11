@@ -20,16 +20,45 @@
                 <span class="brand-icon"><i data-lucide="align-left"></i></span>
                 <span>TendersAPI</span>
             </a>
-            <nav class="desktop-nav">
+
+            <nav class="desktop-nav" aria-label="Main">
                 <a href="#features">Features</a>
                 <a href="#pricing">Pricing</a>
                 <a href="#">Documentation</a>
                 <a href="#use-cases">Use Cases</a>
                 <a href="#">Blog</a>
             </nav>
+
             <div class="nav-actions">
                 <a href="#" class="nav-signin">Sign in</a>
                 <a href="#pricing" class="btn btn-primary btn-sm"><i data-lucide="key"></i>Get API Key</a>
+            </div>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+            <div class="mobile-nav__backdrop" data-close-nav></div>
+            <div class="mobile-nav__panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+                <div class="mobile-nav__head">
+                    <span>Menu</span>
+                    <button type="button" class="mobile-nav__close" data-close-nav aria-label="Close menu">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <nav class="mobile-nav__links" aria-label="Mobile">
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">Documentation</a>
+                    <a href="#use-cases">Use Cases</a>
+                    <a href="#">Blog</a>
+                </nav>
+                <div class="mobile-nav__foot">
+                    <a href="#" class="nav-signin">Sign in</a>
+                    <a href="#pricing" class="btn btn-primary"><i data-lucide="key"></i>Get API Key</a>
+                </div>
             </div>
         </div>
     </header>
@@ -64,12 +93,12 @@
                         <div id="heroCodePanel" class="code-panel"></div>
                         <div class="dash-card dash-top">
                             <div class="dash-label">API Requests</div>
-                            <div class="dash-value text-blue">128K</div>
+                            <div class="dash-value text-blue" data-count="128" data-suffix="K">0</div>
                             <div class="dash-sub">This month</div>
                         </div>
                         <div class="dash-card dash-bottom">
                             <div class="dash-label">Success Rate</div>
-                            <div class="dash-value text-green">99.9%</div>
+                            <div class="dash-value text-green" data-count="99.9" data-suffix="%" data-decimals="1">0</div>
                         </div>
                     </div>
                 </div>
@@ -333,13 +362,10 @@ print(<span class="str">f"Found {tenders['total']} tenders"</span>)</pre>
         </div>
     </footer>
 
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">↑</button>
+
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="script.js"></script>
-
-
-    <!-- Scroll-to-top button added -->
-    <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top">&#8679;</button>
-
 </body>
 
 </html>
