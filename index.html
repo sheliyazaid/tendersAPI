@@ -1,0 +1,340 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TendersAPI — Real-Time Tender Data API</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <header class="site-header" id="siteHeader">
+        <div class="container nav-inner">
+            <a href="#" class="brand">
+                <span class="brand-icon"><i data-lucide="align-left"></i></span>
+                <span>TendersAPI</span>
+            </a>
+            <nav class="desktop-nav">
+                <a href="#features">Features</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#">Documentation</a>
+                <a href="#use-cases">Use Cases</a>
+                <a href="#">Blog</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#" class="nav-signin">Sign in</a>
+                <a href="#pricing" class="btn btn-primary btn-sm"><i data-lucide="key"></i>Get API Key</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <div class="badge badge-green hero-badge">
+                            <span class="pulse-dot"></span>
+                            99.95% Uptime · 24/7 Live Ingestion
+                        </div>
+                        <h1>
+                            Real-Time Tender Data API<br>
+                            <span class="text-blue">for Developers &amp; Procurement Platforms</span>
+                        </h1>
+                        <p>Integrate structured, real-time tender data from multiple countries through a single REST API. Build procurement platforms, automate tender discovery, and deliver up-to-date opportunities directly to your users.</p>
+                        <div class="hero-actions">
+                            <a href="#pricing" class="btn btn-primary btn-lg"><i data-lucide="key"></i>Get API Key</a>
+                            <a href="#" class="btn btn-ghost btn-lg"><i data-lucide="play"></i>Book a Demo</a>
+                        </div>
+                        <div class="hero-checks">
+                            <span><i data-lucide="check-circle-2"></i>No credit card required</span>
+                            <span><i data-lucide="check-circle-2"></i>Free developer credits</span>
+                            <span><i data-lucide="check-circle-2"></i>Setup in minutes</span>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div id="heroCodePanel" class="code-panel"></div>
+                        <div class="dash-card dash-top">
+                            <div class="dash-label">API Requests</div>
+                            <div class="dash-value text-blue">128K</div>
+                            <div class="dash-sub">This month</div>
+                        </div>
+                        <div class="dash-card dash-bottom">
+                            <div class="dash-label">Success Rate</div>
+                            <div class="dash-value text-green">99.9%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST -->
+        <section class="trust">
+            <div class="container">
+                <p class="trust-label">Trusted by procurement teams and software companies across India</p>
+                <div class="logo-row" id="logoRow"></div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-head">
+                    <h2>Infrastructure built for scale</h2>
+                    <p>Every number is a production commitment, not a marketing estimate.</p>
+                </div>
+                <div class="stats-grid" id="statGrid"></div>
+            </div>
+        </section>
+
+        <!-- WHY -->
+        <section class="why">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="badge badge-blue">Why TendersAPI</span>
+                    <h2>Tender data is everywhere.<br>Building access is the hard part.</h2>
+                    <p class="subtext">We've solved the infrastructure problem so your team can focus on building the product — not maintaining scrapers.</p>
+                </div>
+                <div class="why-grid">
+                    <div class="compare-box compare-pain">
+                        <div class="compare-head"><span class="compare-icon pain">✕</span>Without TendersAPI</div>
+                        <div id="badList"></div>
+                    </div>
+                    <div class="compare-box compare-gain">
+                        <div class="compare-head"><span class="compare-icon gain">✓</span>With TendersAPI</div>
+                        <div id="goodList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES -->
+        <section id="features" class="features">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="badge badge-blue">Features</span>
+                    <h2>Everything you need to build<br>procurement applications.</h2>
+                    <p class="subtext">A complete procurement data platform, not just an API. Every feature your product needs, maintained and scaled by us.</p>
+                </div>
+                <div class="card-grid features-grid" id="featureGrid"></div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="how">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="badge badge-blue">How It Works</span>
+                    <h2>Go from sign-up to live data<br>in under 10 minutes.</h2>
+                    <p class="subtext">No SDK required. No professional services engagement. Just an API key and a GET request.</p>
+                </div>
+                <div class="how-grid">
+                    <div id="stepsList"></div>
+                    <div class="code-panel code-panel-sticky">
+                        <div class="code-panel-bar">
+                            <div class="window-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="code-panel-title">Python · Node.js · PHP · Go · Java · .NET</span>
+                        </div>
+                        <div class="code-panel-body">
+                            <pre><span class="cm"># Python example</span>
+<span class="kw">import</span> requests
+
+client = requests.Session()
+client.headers.update({
+    <span class="str">'Authorization'</span>: <span class="str">'Bearer YOUR_KEY'</span>
+})
+
+tenders = client.get(
+    <span class="str">'https://api.tendersapi.com/v1/tenders'</span>,
+    params={
+        <span class="str">'keyword'</span>: <span class="str">'solar panel'</span>,
+        <span class="str">'country'</span>: <span class="str">'IN'</span>,
+        <span class="str">'state'</span>:   <span class="str">'Gujarat'</span>,
+        <span class="str">'status'</span>:  <span class="str">'open'</span>,
+    }
+).json()
+
+print(<span class="str">f"Found {tenders['total']} tenders"</span>)</pre>
+                        </div>
+                        <div class="term-output">
+                            <div>$ python tenders.py</div>
+                            <div class="term-success">→ Found 154 tenders (118ms)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING -->
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <div class="pricing-head">
+                    <div class="section-intro">
+                        <span class="badge badge-blue">Pricing</span>
+                        <h2>Simple pricing.<br>Pay only for what you use.</h2>
+                        <p class="subtext">Start free, scale with credits. No seat licenses, no surprise overage fees.</p>
+                    </div>
+                    <div class="billing-toggle" id="billingToggle">
+                        <button type="button" class="active" data-billing="monthly">Monthly</button>
+                        <button type="button" data-billing="yearly">Yearly <span class="save-tag">−10%</span></button>
+                    </div>
+                </div>
+                <div class="pricing-grid" id="pricingGrid"></div>
+
+                <div class="credit-table">
+                    <div class="credit-table-head">Credit consumption by endpoint</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Credits</th>
+                                <th>Use</th>
+                            </tr>
+                        </thead>
+                        <tbody id="creditBody"></tbody>
+                    </table>
+                </div>
+                <p class="pay-methods">Accepted: Visa · Mastercard · Amex · PayPal · Apple Pay · Stripe</p>
+            </div>
+        </section>
+
+        <!-- USE CASES -->
+        <section id="use-cases" class="use-cases">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="badge badge-blue">Use Cases</span>
+                    <h2>Built for every business<br>that works with tenders.</h2>
+                    <p class="subtext">Whether you're building a SaaS product, enriching an ERP, or powering an AI tool — TendersAPI fits the workflow.</p>
+                </div>
+                <div class="card-grid use-cases-grid" id="useCaseGrid"></div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="badge badge-blue">Testimonials</span>
+                    <h2>Trusted by teams building<br>on procurement data.</h2>
+                    <p class="subtext">From solo developers to enterprise engineering teams.</p>
+                </div>
+                <div class="t-grid" id="testimonialGrid"></div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="faq-grid">
+                    <div class="faq-side">
+                        <span class="badge badge-blue">FAQ</span>
+                        <h2>Frequently<br>asked questions.</h2>
+                        <p class="subtext">Everything you need to evaluate TendersAPI before committing.</p>
+                        <a href="#" class="btn btn-primary">Talk to our team →</a>
+                        <div class="faq-note">
+                            <h4>Still have questions?</h4>
+                            <p>Our team typically responds within 2 hours on business days.</p>
+                            <a href="#">Browse documentation →</a>
+                        </div>
+                    </div>
+                    <div class="faq-list" id="faqList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="cta-glow"></div>
+            <div class="cta-dots"></div>
+            <div class="cta-line"></div>
+            <div class="container cta-inner">
+                <span class="cta-badge">
+                    <span class="pulse-dot blue"></span>
+                    START BUILDING TODAY — FREE
+                </span>
+                <h2>Ready to build with<br><span class="text-accent">real tender data?</span></h2>
+                <p>Your first 100 API credits are free. No credit card. No sales call. Make your first live call in under 10 minutes.</p>
+                <div class="cta-actions">
+                    <a href="#" class="btn btn-primary btn-xl"><i data-lucide="key"></i>Get Free API Key</a>
+                    <a href="#" class="btn btn-ghost-dark btn-xl">Explore Documentation →</a>
+                </div>
+                <div class="cta-checks">
+                    <span><i data-lucide="check-circle-2"></i>No credit card required</span>
+                    <span><i data-lucide="check-circle-2"></i>Free developer credits</span>
+                    <span><i data-lucide="check-circle-2"></i>Setup in minutes</span>
+                    <span><i data-lucide="check-circle-2"></i>99.95% uptime SLA</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="foot-grid">
+                <div class="foot-brand-col">
+                    <div class="foot-brand">
+                        <span class="brand-icon"><i data-lucide="align-left"></i></span>
+                        <span>TendersAPI</span>
+                    </div>
+                    <p>Developer-friendly tender intelligence API providing structured procurement data for modern applications.</p>
+                    <div class="status"><span class="pulse-dot"></span>All systems operational</div>
+                </div>
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Dashboard</a></li>
+                        <li><a href="#">Changelog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Developers</h4>
+                    <ul>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Examples</a></li>
+                        <li><a href="#">SDKs</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2026 TendersAPI. All rights reserved.</span>
+                <div class="social-links">
+                    <a href="#" aria-label="X (Twitter)"><i data-lucide="x"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i data-lucide="link-2"></i></a>
+                    <a href="#" aria-label="GitHub"><i data-lucide="code-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
